@@ -4,7 +4,9 @@
 # Local multi-agent harness
 /AGENTS.md
 /CLAUDE.md
-/docs/
+/docs/*
+!/docs/
+!/docs/changelog.json
 /progress/
 /CHECKPOINTS.md
 /init.sh
