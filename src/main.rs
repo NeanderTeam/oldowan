@@ -127,12 +127,23 @@ fn execute() -> Result<i32> {
             println!("Registered {name}; no code executed.");
         }
         Commands::List { names } => {
-            for (name, tool) in &manifest.tools {
-                if names {
+            if names {
+                for name in manifest.tools.keys() {
                     println!("{name}");
-                } else {
-                    println!("{name}\t{}\t{}", tool.runtime, tool.description);
                 }
+            } else {
+                let rows: Vec<_> = manifest
+                    .tools
+                    .iter()
+                    .map(|(name, tool)| {
+                        (
+                            name.to_string(),
+                            tool.runtime.to_string(),
+                            tool.description.to_string(),
+                        )
+                    })
+                    .collect();
+                print!("{}", format_tool_list(&rows));
             }
         }
         Commands::Info { name } => {
@@ -263,4 +274,58 @@ fn verified_path(paths: &Paths, name: &str, tool: &Tool) -> Result<std::path::Pa
         bail!("integrity check failed for {name}; refusing execution");
     }
     Ok(path)
+}
+
+fn format_tool_list(rows: &[(String, String, String)]) -> String {
+    let width = |s: &str| s.chars().count();
+    let name_w = rows.iter().map(|r| width(&r.0)).max().unwrap_or(0);
+    let runtime_w = rows.iter().map(|r| width(&r.1)).max().unwrap_or(0);
+
+    let mut out = String::new();
+    for (name, runtime, description) in rows {
+        let line = format!("{name:<name_w$}  {runtime:<runtime_w$}  {description}");
+        out.push_str(line.trim_end());
+        out.push('\n');
+    }
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn row(n: &str, r: &str, d: &str) -> (String, String, String) {
+        (n.into(), r.into(), d.into())
+    }
+
+    #[test]
+    fn aligns_names_and_runtimes_of_different_lengths() {
+        let out = format_tool_list(&[
+            row("genpass", "python", "Generate a password"),
+            row("httpcode", "bash", "Explain an HTTP status"),
+        ]);
+        assert_eq!(
+            out,
+            "genpass   python  Generate a password\n\
+             httpcode  bash    Explain an HTTP status\n"
+        );
+    }
+
+    #[test]
+    fn keeps_tools_with_empty_descriptions() {
+        let out = format_tool_list(&[
+            row("genpass", "python", ""),
+            row("httpcode", "bash", "Explain an HTTP status"),
+        ]);
+        assert_eq!(
+            out,
+            "genpass   python\n\
+             httpcode  bash    Explain an HTTP status\n"
+        );
+    }
+
+    #[test]
+    fn empty_manifest_prints_nothing() {
+        assert_eq!(format_tool_list(&[]), "");
+    }
 }
