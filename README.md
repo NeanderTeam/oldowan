@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/oldowan-banner.jpg" alt="Oldowan banner">
+</p>
+
 # Oldowan
 
 Your personal toolkit, powered by GitHub Gists.
