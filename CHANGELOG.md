@@ -2,7 +2,11 @@
 
 All notable changes to this project are documented here.
 
-## [Unreleased]
+## [0.1.0] - 2026-12-24
+
+### CI
+
+- Add changelog and release automation ([4b72256](https://github.com/4DRIAN0RTIZ/oldowan/commit/4b72256d62f31b7213f4bad56e8036a49f65bc51))
 
 ### Documentation
 
