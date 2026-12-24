@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Documentation
+
+- Add README banner ([b834959](https://github.com/4DRIAN0RTIZ/oldowan/commit/b8349592fa841a8c5486f520eef7be125d81335e))
 ## [0.1.0] - 2026-12-24
 
 ### CI
