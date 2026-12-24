@@ -1,0 +1,35 @@
+name: Item de roadmap
+description: Propón una mejora o fase para oldowan
+title: ""
+labels:
+  - roadmap
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Usa este formulario para una tarea del backlog. El estado inicial es `roadmap:planned`;
+        solo la tarea que se esté implementando debe llevar `roadmap:working`.
+
+        Los criterios verificables deben mantenerse en `feature_list.json`, ligados al número del issue.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Resumen
+      description: Qué quieres cambiar y por qué, en una o dos frases.
+      placeholder: Describe el resultado que necesita el usuario.
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Tareas
+      description: Pasos técnicos opcionales, una tarea por línea.
+      placeholder: |
+        - Añadir el subcomando...
+        - Cubrir el flujo con una prueba...
+  - type: textarea
+    id: internal
+    attributes:
+      label: Detalle interno
+      description: Contexto técnico que no debe publicarse en el widget de roadmap.
+      placeholder: Dependencias, decisiones pendientes o notas de implementación.

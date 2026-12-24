@@ -1,0 +1,12 @@
+/target/
+.DS_Store
+
+# Local multi-agent harness
+/AGENTS.md
+/CLAUDE.md
+/docs/
+/progress/
+/CHECKPOINTS.md
+/init.sh
+/.claude/agents/
+/feature_list.json
