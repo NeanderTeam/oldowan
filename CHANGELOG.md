@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Chore
+
+- Update CHANGELOG.md and docs/changelog.json [skip ci] ([645b281](https://github.com/4DRIAN0RTIZ/oldowan/commit/645b2814f4c39b74d5be70007b50c61d61b25327))
+
+### Documentation
+
+- Redesign landing with cave lore ([02f9654](https://github.com/4DRIAN0RTIZ/oldowan/commit/02f96548ce558be95586c2579d156a0142d1ae0c))
+- Add README banner ([b834959](https://github.com/4DRIAN0RTIZ/oldowan/commit/b8349592fa841a8c5486f520eef7be125d81335e))
 ## [0.1.0] - 2026-12-24
 
 ### CI
