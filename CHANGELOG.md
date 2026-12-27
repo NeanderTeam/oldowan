@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### CI
+
+- Deploy to the self-hosted sites server ([0c2d692](https://github.com/4DRIAN0RTIZ/oldowan/commit/0c2d6928d3d8936c8d67ee28041f90479b018bda))
+
+### Documentation
+
+- Redesign landing with cave lore ([3d07c6b](https://github.com/4DRIAN0RTIZ/oldowan/commit/3d07c6bdbf60d1039d604592ba962fa22e068fed))
 ## [0.1.1] - 2026-12-27
 
 ### Chore
