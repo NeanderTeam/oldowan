@@ -2,11 +2,15 @@
 
 All notable changes to this project are documented here.
 
-## [Unreleased]
+## [0.1.3] - 2026-12-27
 
 ### CI
 
 - Notify deploy result through ntfy ([b3acb52](https://github.com/4DRIAN0RTIZ/oldowan/commit/b3acb52a65935b0b5bc4b9386b0b8809bb333c86))
+
+### Chore
+
+- Update CHANGELOG.md and docs/changelog.json [skip ci] ([b6532e7](https://github.com/4DRIAN0RTIZ/oldowan/commit/b6532e7e8cf14d08538de7383eeb7837fa6d6db4))
 ## [0.1.2] - 2026-12-27
 
 ### CI
