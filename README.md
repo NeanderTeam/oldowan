@@ -15,7 +15,7 @@ cargo install --path .
 oldowan init
 oldowan add GIST_ID --file tool.py --name mytool --runtime python3
 oldowan info mytool
-oldowan run mytool --help
+oldowan run mytool -- --help
 ```
 
 Replace `GIST_ID` and `tool.py` with the actual hexadecimal ID and file name. The file is always selected explicitly. `add` resolves the latest revision then downloads that immutable revision, recording its SHA and SHA-256. Optionally pin a particular full revision with `--revision SHA`.
