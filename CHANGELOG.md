@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### CI
+
+- Notify deploy result through ntfy ([b3acb52](https://github.com/4DRIAN0RTIZ/oldowan/commit/b3acb52a65935b0b5bc4b9386b0b8809bb333c86))
 ## [0.1.2] - 2026-12-27
 
 ### CI
