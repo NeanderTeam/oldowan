@@ -2,11 +2,15 @@
 
 All notable changes to this project are documented here.
 
-## [Unreleased]
+## [0.1.2] - 2026-12-27
 
 ### CI
 
 - Deploy to the self-hosted sites server ([0c2d692](https://github.com/4DRIAN0RTIZ/oldowan/commit/0c2d6928d3d8936c8d67ee28041f90479b018bda))
+
+### Chore
+
+- Update CHANGELOG.md and docs/changelog.json [skip ci] ([7ccf373](https://github.com/4DRIAN0RTIZ/oldowan/commit/7ccf373a549296c86d605235ccd1597eebf1c748))
 
 ### Documentation
 
