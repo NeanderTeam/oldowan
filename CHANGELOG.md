@@ -2,10 +2,11 @@
 
 All notable changes to this project are documented here.
 
-## [Unreleased]
+## [0.1.1] - 2026-12-27
 
 ### Chore
 
+- Update CHANGELOG.md and docs/changelog.json [skip ci] ([390f103](https://github.com/4DRIAN0RTIZ/oldowan/commit/390f103c374146dd7ac63d3662d57cae663749e4))
 - Update CHANGELOG.md and docs/changelog.json [skip ci] ([645b281](https://github.com/4DRIAN0RTIZ/oldowan/commit/645b2814f4c39b74d5be70007b50c61d61b25327))
 
 ### Documentation
