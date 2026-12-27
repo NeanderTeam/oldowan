@@ -1,0 +1,28 @@
+name: Deploy website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - website/**
+      - .github/workflows/deploy-website.yml
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-website
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, sites]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish to the shared sites server
+        run: |
+          test -f website/index.html
+          rsync -rl --checksum --delete-delay --delay-updates website/ /srv/sites/oldowan/
