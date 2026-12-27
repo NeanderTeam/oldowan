@@ -26,3 +26,15 @@ jobs:
         run: |
           test -f website/index.html
           rsync -rl --checksum --delete-delay --delay-updates website/ /srv/sites/oldowan/
+
+      - name: Notify the result through ntfy
+        if: always()
+        env:
+          NTFY_URL: ${{ secrets.NTFY_URL }}
+          STATUS: ${{ job.status }}
+        run: |
+          curl -fsS -m 10 -o /dev/null \
+            -H "Title: oldowan deploy: $STATUS" \
+            -H "Click: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            -d "Commit ${GITHUB_SHA::7} on $GITHUB_REF_NAME" \
+            "$NTFY_URL" || echo "::warning::ntfy notification failed"
