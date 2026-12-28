@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Chore
+
+- Merge feat/redesing-website into dev ([4d1ebf3](https://github.com/4DRIAN0RTIZ/oldowan/commit/4d1ebf3cec097c98b9076501544f201d9dfc4545))
+- Stop tracking PRODUCT.md ([4f44c4f](https://github.com/4DRIAN0RTIZ/oldowan/commit/4f44c4fe37d24ba227649bc6c54588c60e32d4fa))
+
+### Features
+
+- Redesign landing with interactive CLI walkthrough ([99d1656](https://github.com/4DRIAN0RTIZ/oldowan/commit/99d1656ba1ca414e8e5afd5e23c35158f62809d8))
 ## [0.1.4] - 2026-12-28
 
 ### CI
