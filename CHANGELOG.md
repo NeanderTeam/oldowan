@@ -2,10 +2,12 @@
 
 All notable changes to this project are documented here.
 
-## [Unreleased]
+## [0.2.0] - 2026-12-28
 
 ### Chore
 
+- Merge dev into main ([b7fef46](https://github.com/4DRIAN0RTIZ/oldowan/commit/b7fef463576fa83f9552e1e74c9f52fe13452b97))
+- Update CHANGELOG.md and docs/changelog.json [skip ci] ([8400972](https://github.com/4DRIAN0RTIZ/oldowan/commit/8400972fbb6b3a61a06ff2074833b6eee4119ada))
 - Merge feat/redesing-website into dev ([4d1ebf3](https://github.com/4DRIAN0RTIZ/oldowan/commit/4d1ebf3cec097c98b9076501544f201d9dfc4545))
 - Stop tracking PRODUCT.md ([4f44c4f](https://github.com/4DRIAN0RTIZ/oldowan/commit/4f44c4fe37d24ba227649bc6c54588c60e32d4fa))
 
