@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here.
 
-## [Unreleased]
+## [0.3.1] - 2026-12-28
 
 ### Bug Fixes
 
@@ -10,6 +10,8 @@ All notable changes to this project are documented here.
 
 ### Chore
 
+- Merge dev into main ([de2ece8](https://github.com/4DRIAN0RTIZ/oldowan/commit/de2ece8d3139f9d83907f5e623d0dd755d49e031))
+- Update CHANGELOG.md and docs/changelog.json [skip ci] ([d70332d](https://github.com/4DRIAN0RTIZ/oldowan/commit/d70332d6c4a56e4eb15ec1b1fd0fc378ab7a7d6f))
 - Merge fix/asset-cache into dev ([11e414e](https://github.com/4DRIAN0RTIZ/oldowan/commit/11e414ed196857c07e27d318a6a2b3862e4ccb81))
 ## [0.3.0] - 2026-12-28
 
