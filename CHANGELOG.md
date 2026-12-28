@@ -2,11 +2,15 @@
 
 All notable changes to this project are documented here.
 
-## [Unreleased]
+## [0.1.4] - 2026-12-28
 
 ### CI
 
 - Deploy over Tailscale from GitHub-hosted runners ([518072f](https://github.com/4DRIAN0RTIZ/oldowan/commit/518072f293f97ae898bf620d814b25dbe6e0a464))
+
+### Chore
+
+- Update CHANGELOG.md and docs/changelog.json [skip ci] ([bc32708](https://github.com/4DRIAN0RTIZ/oldowan/commit/bc327081ccd8b3e7f806ac5a62a11a93617be9a7))
 ## [0.1.3] - 2026-12-27
 
 ### CI
