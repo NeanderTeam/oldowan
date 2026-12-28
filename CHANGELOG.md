@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Bug Fixes
+
+- Version asset URLs so the CDN cache cannot serve stale styles ([986f8f6](https://github.com/4DRIAN0RTIZ/oldowan/commit/986f8f6190375611307c4a8306f7e23b4228aebf))
+
+### Chore
+
+- Merge fix/asset-cache into dev ([11e414e](https://github.com/4DRIAN0RTIZ/oldowan/commit/11e414ed196857c07e27d318a6a2b3862e4ccb81))
 ## [0.3.0] - 2026-12-28
 
 ### Chore
