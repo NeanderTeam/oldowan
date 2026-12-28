@@ -2,10 +2,12 @@
 
 All notable changes to this project are documented here.
 
-## [Unreleased]
+## [0.3.0] - 2026-12-28
 
 ### Chore
 
+- Merge dev into main ([41a152d](https://github.com/4DRIAN0RTIZ/oldowan/commit/41a152d40982d50c28d8a3259f468c71a52d9641))
+- Update CHANGELOG.md and docs/changelog.json [skip ci] ([c191b8b](https://github.com/4DRIAN0RTIZ/oldowan/commit/c191b8bf67f2fd8f724b7560ba0eeafac0d84bef))
 - Merge docs/short-readme into dev ([5294428](https://github.com/4DRIAN0RTIZ/oldowan/commit/529442800becaa46b1471d194bc96998b95a0046))
 
 ### Features
