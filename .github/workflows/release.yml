@@ -14,6 +14,9 @@ permissions:
 jobs:
   bump:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write  # dispatch the website deploy
     outputs:
       version: ${{ steps.compute.outputs.version }}
       released: ${{ steps.compute.outputs.released }}
@@ -63,16 +66,31 @@ jobs:
         env:
           OUTPUT: docs/changelog.json
 
+      - name: Freeze the docs for the new version
+        if: steps.compute.outputs.released == 'true'
+        env:
+          VERSION: ${{ steps.compute.outputs.version }}
+        run: ./scripts/freeze-docs.sh "$VERSION"
+
       - name: Commit, tag and push
         if: steps.compute.outputs.released == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add CHANGELOG.md docs/changelog.json
+          git add CHANGELOG.md docs/changelog.json website/docs
           git commit -m "chore(release): ${{ steps.compute.outputs.version }}"
           git tag -a "${{ steps.compute.outputs.version }}" -m "Release ${{ steps.compute.outputs.version }}"
           git push origin HEAD:main
           git push origin "${{ steps.compute.outputs.version }}"
+
+      # A push made with GITHUB_TOKEN triggers no workflow; a dispatch does.
+      - name: Deploy the website with the frozen docs
+        if: steps.compute.outputs.released == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run deploy-website.yml --ref main \
+            || echo "::warning::website deploy not dispatched; run it by hand"
 
   release:
     needs: bump
