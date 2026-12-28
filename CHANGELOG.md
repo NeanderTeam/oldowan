@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Chore
+
+- Merge docs/short-readme into dev ([5294428](https://github.com/4DRIAN0RTIZ/oldowan/commit/529442800becaa46b1471d194bc96998b95a0046))
+
+### Features
+
+- Add reference docs frozen per release and shorten README ([e23c464](https://github.com/4DRIAN0RTIZ/oldowan/commit/e23c4640247e5adf551c1a4aa9051bc8e3d5e657))
 ## [0.2.0] - 2026-12-28
 
 ### Chore
