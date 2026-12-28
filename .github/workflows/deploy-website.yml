@@ -22,6 +22,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # The CDN caches assets for hours; a per-commit query keeps HTML and assets in step.
+      - name: Version the asset URLs
+        run: |
+          find website -name '*.html' -exec sed -i -E \
+            "s/((href|src)=\"[^\":]*\.(css|js))\"/\1?v=${GITHUB_SHA::7}\"/g" {} +
+          grep -q 'site.css?v=' website/index.html
+
       - uses: tailscale/github-action@v4
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
