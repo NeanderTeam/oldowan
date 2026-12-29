@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>oldowan docs: commands, storage and security (v0.3.0)</title>
+<meta name="description" content="Reference for the oldowan CLI: commands, sync and update, storage, manifest format and security model.">
+<meta name="theme-color" content="#e9e9e6">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="wrap" aria-label="Main"><a class="brand" href="../">oldowan</a><a href="../#how">How it works</a><a href="../docs.html" aria-current="page">Docs</a><a href="../#install">Install</a><a href="https://github.com/NeanderTeam/oldowan">GitHub</a></nav>
+<main id="main" class="wrap docs">
+<nav class="toc" aria-label="On this page"><ul><li><a href="#start">Install and start</a></li><li><a href="#commands">Commands</a></li><li><a href="#sync-update">Sync and update</a></li><li><a href="#runtime">Runtime behavior</a></li><li><a href="#storage">Storage</a></li><li><a href="#manifest">Manifest format</a></li><li><a href="#migration">Migration</a></li><li><a href="#network">Network limits</a></li><li><a href="#security">Security model</a></li><li><a href="#next">Not yet available</a></li></ul></nav>
+<article>
+<h1>Reference</h1>
+<p class="frozen">Frozen at v0.3.0. <a href="../docs.html">See the latest docs</a>.</p>
+<p class="lede">Everything oldowan does, command by command.</p>
+<p class="version" id="version" data-current="v0.3.0">Version: v0.3.0, or <a href="../docs.html">latest</a></p>
+<section id="start" aria-labelledby="start-h"><h2 id="start-h">Install and start</h2><p>Install from crates.io, or from a checkout of the source.</p><pre tabindex="0">cargo install oldowan
+# from a checkout of the repository
+cargo install --path .</pre><pre tabindex="0">oldowan init
+oldowan add GIST_ID --file tool.py --name mytool --runtime python3
+oldowan info mytool
+oldowan run mytool -- --help</pre><p>Replace <code>GIST_ID</code> and <code>tool.py</code> with the hexadecimal Gist ID (not a URL) and the file name. The file is always selected explicitly. <code>add</code> resolves the latest revision, downloads that immutable revision and records its SHA and SHA-256.</p></section>
+<section id="commands" aria-labelledby="commands-h"><h2 id="commands-h">Commands</h2><dl class="ref"><div><dt><code>oldowan init</code></dt><dd>Creates an empty manifest. Running it again leaves an existing one in place.</dd></div><div><dt><code>oldowan add GIST_ID --file FILE --name NAME --runtime RUNTIME</code></dt><dd>Registers one file of a public Gist. <code>--revision SHA</code> pins a particular full 40-character revision; <code>--description TEXT</code> is optional.</dd></div><div><dt><code>oldowan add --local PATH --name NAME --runtime RUNTIME</code></dt><dd>Copies a local script into the cache. <code>--description TEXT</code> is optional.</dd></div><div><dt><code>oldowan list</code></dt><dd>Prints name, runtime and description, tab separated. <code>--names</code> prints names only.</dd></div><div><dt><code>oldowan info NAME</code></dt><dd>Prints the registration as TOML.</dd></div><div><dt><code>oldowan run NAME -- ARGS</code></dt><dd>Verifies the cached copy and runs it. A <code>--</code> right after the name is consumed by oldowan, not passed to the script.</dd></div><div><dt><code>oldowan doctor</code></dt><dd>Checks every cached script and interpreter without running anything. Exits nonzero if any check fails.</dd></div><div><dt><code>oldowan remove NAME</code></dt><dd>Removes the local registration and cache. Never touches the Gist.</dd></div><div><dt><code>oldowan sync</code></dt><dd>Restores missing cached copies at their pinned revision.</dd></div><div><dt><code>oldowan update NAME</code></dt><dd>Previews the current candidate of a Gist tool.</dd></div><div><dt><code>oldowan update NAME --revision SHA --yes</code></dt><dd>Accepts that exact revision.</dd></div></dl><p>Duplicate names are rejected. Tool and file names use ASCII letters, numbers, dots, hyphens or underscores, and start with a letter or number. <code>add</code>, <code>sync</code> and <code>update</code> never execute downloaded code.</p></section>
+<section id="sync-update" aria-labelledby="sync-update-h"><h2 id="sync-update-h">Sync and update</h2><p><code>sync</code> verifies existing copies and restores missing ones at their <strong>pinned</strong> revision and hash. It does not fetch the latest revision or accept changed code. Modified cached files fail instead of being overwritten. A local tool is restored from its original file only if the hash still matches. Errors are reported per tool and give a nonzero exit status.</p><p><code>update NAME</code> prints the current and candidate revisions, the SHA-256 and the full source, with control characters escaped. It changes neither the manifest nor the cache.</p><p><code>update NAME --revision SHA --yes</code> accepts that revision. It refuses if the current cached copy was modified. The candidate is stored in a new revision directory before the manifest is switched atomically. If writing the manifest fails, the previous registration stays intact; unused revision directories can remain until the tool is removed. <code>update</code> works for Gists only: to change a local tool, remove and add it again.</p><p>Read the candidate before accepting it. A revision SHA is not a trust endorsement.</p></section>
+<section id="runtime" aria-labelledby="runtime-h"><h2 id="runtime-h">Runtime behavior</h2><p><code>run</code> never accesses the network and checks the cached SHA-256 before executing. It forwards trailing arguments literally, inherits stdin, stdout, stderr, environment and working directory, and preserves the exit status (128 + signal on Unix). It never builds a shell command.</p><p>The runtime is a single interpreter name or path, resolved through <code>PATH</code>, not a string with flags. Dependencies are not installed. Each tool is a single file.</p></section>
+<section id="storage" aria-labelledby="storage-h"><h2 id="storage-h">Storage</h2><p>Linux defaults:</p><pre tabindex="0">~/.config/oldowan/oldowan.toml
+~/.cache/oldowan/tools/NAME/REVISION/FILE   # Gists
+~/.cache/oldowan/tools/NAME/FILE            # local scripts</pre><p>XDG config and cache overrides are honored; other platforms use their native directories. Set <code>OLDOWAN_HOME</code> to isolate everything under <code>$OLDOWAN_HOME/config</code> and <code>$OLDOWAN_HOME/cache/tools</code>.</p><p>Manifest and cache files are written through temporary files and replaced atomically, and registry operations are locked. The lock is released before your script runs.</p></section>
+<section id="manifest" aria-labelledby="manifest-h"><h2 id="manifest-h">Manifest format</h2><pre tabindex="0">[kit]
+name = "Personal toolkit"
+version = 1
+
+[tools.mytool]
+gist = "&lt;hexadecimal gist id&gt;"
+revision = "&lt;full 40-character revision SHA&gt;"
+file = "tool.py"
+runtime = "python3"
+sha256 = "&lt;64-character digest generated by add&gt;"
+description = ""</pre><p>Local tools have <code>source</code>, the path of the original file, instead of <code>gist</code> and <code>revision</code>. Unknown fields are rejected. Existing version 1 local manifests remain valid.</p></section>
+<section id="migration" aria-labelledby="migration-h"><h2 id="migration-h">Migration</h2><p>Data from earlier prototypes is left untouched and is not migrated automatically. To reuse a collection, copy its manifest into the new config directory as <code>oldowan.toml</code> and its tools cache into the new cache directory. Previous environment variable names are no longer read; use <code>OLDOWAN_HOME</code>.</p></section>
+<section id="network" aria-labelledby="network-h"><h2 id="network-h">Network limits</h2><p>Requests go to the GitHub API over verified TLS, with a 10 second connect timeout, a 30 second total timeout, no redirects and an 8 MiB response limit. There are no automatic retries and no authentication; private and secret Gists are not supported.</p><p>Files that GitHub marks as truncated (normally above its 1 MiB inline limit) are rejected. Missing files or revisions, invalid responses, rate limits and HTTP errors fail without accepting code. See the <a href="https://docs.github.com/en/rest/gists/gists#get-a-gist-revision">Gist API reference</a>.</p></section>
+<section id="security" aria-labelledby="security-h"><h2 id="security-h">Security model</h2><p>Scripts run with your user permissions: <strong>this is not a sandbox</strong>. SHA-256 detects cache changes against the manifest, not who published the code. Only public Gists are read, and no credentials are read or sent.</p><p>Someone who can already alter your configuration, cache or interpreters is outside the trust boundary; verifying and then executing does not prevent concurrent local tampering. There is no privilege elevation and no automatic update.</p></section>
+<section id="next" aria-labelledby="next-h"><h2 id="next-h">Not yet available</h2><p>Planned for later milestones: authentication, links, portable collections, multi-file tools and shell completion.</p></section>
+</article>
+</main>
+<footer class="wrap"><span>oldowan by <a href="https://developer.cuevaneander.tech">NeanderTech</a></span><span><a href="../docs.html">Docs</a> · <a href="https://github.com/NeanderTeam/oldowan">Source on GitHub</a> · MIT license</span></footer>
+<script src="../docs-version.js"></script>
+</body>
+</html>
